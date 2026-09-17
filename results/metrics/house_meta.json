@@ -1,0 +1,21 @@
+{
+  "rows_after_target_drop": 64809,
+  "subset": 30000,
+  "train": 24000,
+  "val": 3000,
+  "test": 3000,
+  "features": [
+    "timeline_hours",
+    "area_m2",
+    "bedrooms",
+    "bathrooms",
+    "floors",
+    "frontage"
+  ],
+  "target": "price_million_vnd",
+  "target_trim_quantiles": [
+    9.570000000000011,
+    130000.0
+  ],
+  "target_transform": "standardized log1p"
+}

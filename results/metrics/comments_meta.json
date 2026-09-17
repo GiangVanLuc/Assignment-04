@@ -1,0 +1,11 @@
+{
+  "raw_rows": 23486,
+  "clean_rows": 22637,
+  "subset": 16000,
+  "train": 12000,
+  "val": 2000,
+  "test": 2000,
+  "vocab_size": 5000,
+  "max_len": 80,
+  "positive_rate_train": 0.81875
+}

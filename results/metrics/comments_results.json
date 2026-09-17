@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "raw_rows": 23486,
+    "clean_rows": 22637,
+    "subset": 16000,
+    "train": 12000,
+    "val": 2000,
+    "test": 2000,
+    "vocab_size": 5000,
+    "max_len": 80,
+    "positive_rate_train": 0.81875
+  },
+  "numpy": {
+    "accuracy": 0.8625,
+    "precision": 0.8775623268698061,
+    "recall": 0.967032967032967,
+    "f1": 0.9201277955271565,
+    "confusion_matrix": [
+      [
+        141,
+        221
+      ],
+      [
+        54,
+        1584
+      ]
+    ],
+    "threshold": 0.31,
+    "train_seconds": 6.6610798835754395
+  },
+  "pytorch": {
+    "accuracy": 0.855,
+    "precision": 0.8873563218390804,
+    "recall": 0.9426129426129426,
+    "f1": 0.9141503848431024,
+    "confusion_matrix": [
+      [
+        166,
+        196
+      ],
+      [
+        94,
+        1544
+      ]
+    ],
+    "threshold": 0.6,
+    "train_seconds": 2.5924925804138184
+  }
+}

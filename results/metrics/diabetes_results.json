@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "raw_rows": 100000,
+    "subset": 50000,
+    "train": 40000,
+    "val": 5000,
+    "test": 5000,
+    "features": [
+      "age",
+      "race:AfricanAmerican",
+      "race:Asian",
+      "race:Caucasian",
+      "race:Hispanic",
+      "race:Other",
+      "hypertension",
+      "heart_disease",
+      "bmi",
+      "hbA1c_level",
+      "blood_glucose_level",
+      "gender_Female",
+      "gender_Male",
+      "gender_Other",
+      "smoking_history_No Info",
+      "smoking_history_current",
+      "smoking_history_ever",
+      "smoking_history_former",
+      "smoking_history_never",
+      "smoking_history_not current"
+    ],
+    "n_features": 20,
+    "positive_rate_train": 0.085
+  },
+  "numpy": {
+    "accuracy": 0.9228,
+    "precision": 0.5422993492407809,
+    "recall": 0.5882352941176471,
+    "f1": 0.5643340857787811,
+    "confusion_matrix": [
+      [
+        4364,
+        211
+      ],
+      [
+        175,
+        250
+      ]
+    ],
+    "threshold": 0.21000000000000002,
+    "train_seconds": 1.508713722229004
+  },
+  "pytorch": {
+    "accuracy": 0.9052,
+    "precision": 0.45977011494252873,
+    "recall": 0.6588235294117647,
+    "f1": 0.5415860735009671,
+    "confusion_matrix": [
+      [
+        4246,
+        329
+      ],
+      [
+        145,
+        280
+      ]
+    ],
+    "threshold": 0.13,
+    "train_seconds": 3.1958208084106445
+  }
+}
