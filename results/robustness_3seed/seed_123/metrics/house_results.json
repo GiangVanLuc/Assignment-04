@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "rows_after_target_drop": 64809,
+    "subset": 30000,
+    "train_before_target_trim": 24000,
+    "train": 23526,
+    "val": 3000,
+    "test": 3000,
+    "validation_and_test_rows_kept_unfiltered": true,
+    "features": [
+      "timeline_hours",
+      "area_m2",
+      "bedrooms",
+      "bathrooms",
+      "floors",
+      "frontage"
+    ],
+    "target": "price_million_vnd",
+    "target_trim_quantiles_train_only": [
+      9.0,
+      125000.0
+    ],
+    "target_transform": "standardized log1p fitted on retained training rows"
+  },
+  "numpy": {
+    "mae_million_vnd": 8116.490877721183,
+    "rmse_million_vnd": 33413.311580207446,
+    "r2": 0.02973470986057869,
+    "train_seconds": 3.9265780448913574
+  },
+  "pytorch": {
+    "mae_million_vnd": 8212.701689755984,
+    "rmse_million_vnd": 33669.9800140823,
+    "r2": 0.014771034446191766,
+    "train_seconds": 6.84196662902832
+  }
+}

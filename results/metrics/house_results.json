@@ -2,9 +2,11 @@
   "meta": {
     "rows_after_target_drop": 64809,
     "subset": 30000,
-    "train": 24000,
+    "train_before_target_trim": 24000,
+    "train": 23521,
     "val": 3000,
     "test": 3000,
+    "validation_and_test_rows_kept_unfiltered": true,
     "features": [
       "timeline_hours",
       "area_m2",
@@ -14,22 +16,22 @@
       "frontage"
     ],
     "target": "price_million_vnd",
-    "target_trim_quantiles": [
-      9.570000000000011,
-      130000.0
+    "target_trim_quantiles_train_only": [
+      9.899000000000001,
+      136000.0
     ],
-    "target_transform": "standardized log1p"
+    "target_transform": "standardized log1p fitted on retained training rows"
   },
   "numpy": {
-    "mae_million_vnd": 5907.857725170943,
-    "rmse_million_vnd": 12523.11606281263,
-    "r2": 0.1329735999223618,
-    "train_seconds": 1.8833777904510498
+    "mae_million_vnd": 7924.824261116058,
+    "rmse_million_vnd": 33356.88145172571,
+    "r2": 0.019564363452150624,
+    "train_seconds": 3.58832049369812
   },
   "pytorch": {
-    "mae_million_vnd": 5954.491091188299,
-    "rmse_million_vnd": 12462.490755412751,
-    "r2": 0.1413479548886175,
-    "train_seconds": 4.4644529819488525
+    "mae_million_vnd": 7965.697407091558,
+    "rmse_million_vnd": 33447.62498272234,
+    "r2": 0.014222784651835352,
+    "train_seconds": 7.8564677238464355
   }
 }

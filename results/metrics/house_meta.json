@@ -1,9 +1,11 @@
 {
   "rows_after_target_drop": 64809,
   "subset": 30000,
-  "train": 24000,
+  "train_before_target_trim": 24000,
+  "train": 23521,
   "val": 3000,
   "test": 3000,
+  "validation_and_test_rows_kept_unfiltered": true,
   "features": [
     "timeline_hours",
     "area_m2",
@@ -13,9 +15,9 @@
     "frontage"
   ],
   "target": "price_million_vnd",
-  "target_trim_quantiles": [
-    9.570000000000011,
-    130000.0
+  "target_trim_quantiles_train_only": [
+    9.899000000000001,
+    136000.0
   ],
-  "target_transform": "standardized log1p"
+  "target_transform": "standardized log1p fitted on retained training rows"
 }

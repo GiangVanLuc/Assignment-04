@@ -172,16 +172,31 @@ def prep_house():
     feat=['timeline_hours','area_m2','bedrooms','bathrooms','floors','frontage']
     df=df.dropna(subset=['price_million_vnd']).copy(); df['frontage']=df['frontage'].astype(float)
     X=df[feat].astype(float); y=df['price_million_vnd'].astype(float).to_numpy()
-    # robust cap to reduce extreme scraping outliers; thresholds learned globally only for target reporting; features imputed train-only later
-    lo,hi=np.quantile(y,[.01,.99]); keep=(y>=lo)&(y<=hi); X=X.loc[keep].reset_index(drop=True); y=y[keep]
+    # Select the subset and split before learning target cutoffs.  The prior
+    # version computed these quantiles on the full CSV, which let test targets
+    # influence which examples were retained.
     idx=np.arange(len(y)); idx,_=train_test_split(idx,train_size=min(30000,len(y)),random_state=SEED)
     X=X.iloc[idx].reset_index(drop=True); y=y[idx]
     tri,tei=train_test_split(np.arange(len(y)),test_size=3000,random_state=SEED); tri,vai=train_test_split(tri,test_size=3000,random_state=SEED)
-    med=X.iloc[tri].median(); X=X.fillna(med)
-    xs=StandardScaler().fit(X.iloc[tri]); Xa=xs.transform(X).astype(np.float32)
-    # log target and standardize based only train
-    yl=np.log1p(y); mu=yl[tri].mean(); sd=yl[tri].std(); ys=((yl-mu)/sd).astype(np.float32)
-    return Xa[tri],ys[tri],Xa[vai],ys[vai],Xa[tei],ys[tei],y[tei],feat,mu,sd,len(df),float(lo),float(hi)
+    train_lo,train_hi=np.quantile(y[tri],[.01,.99])
+    train_keep=(y[tri]>=train_lo)&(y[tri]<=train_hi)
+    train_idx=tri[train_keep]
+    Xtr=X.iloc[train_idx].copy(); ytr=y[train_idx].copy()
+    # Validation and test keep every sampled row; they do not participate in
+    # fitting imputation, scaling, target transforms, or the outlier rule.
+    med=Xtr.median()
+    Xtr=Xtr.fillna(med); Xv=X.iloc[vai].fillna(med); Xte=X.iloc[tei].fillna(med)
+    xs=StandardScaler().fit(Xtr)
+    Xtr_s=xs.transform(Xtr).astype(np.float32)
+    Xv_s=xs.transform(Xv).astype(np.float32)
+    Xte_s=xs.transform(Xte).astype(np.float32)
+    # Fit the log-target normalization on retained training rows only.
+    ytr_log=np.log1p(ytr); mu=ytr_log.mean(); sd=ytr_log.std()
+    ytr_s=((ytr_log-mu)/sd).astype(np.float32)
+    yv_s=((np.log1p(y[vai])-mu)/sd).astype(np.float32)
+    yte_s=((np.log1p(y[tei])-mu)/sd).astype(np.float32)
+    return (Xtr_s,ytr_s,Xv_s,yv_s,Xte_s,yte_s,y[tei],feat,mu,sd,len(df),
+            float(train_lo),float(train_hi),len(tri),len(train_idx))
 
 def reg_metrics(ytrue,ypred):
     return {'mae_million_vnd':float(mean_absolute_error(ytrue,ypred)), 'rmse_million_vnd':float(mean_squared_error(ytrue,ypred)**0.5), 'r2':float(r2_score(ytrue,ypred))}
@@ -190,8 +205,8 @@ def plot_reg(y,yp,title,file):
     plt.figure(figsize=(5.5,5)); n=min(1500,len(y)); ii=np.linspace(0,len(y)-1,n,dtype=int); plt.scatter(y[ii],yp[ii],s=8,alpha=.35); mn=min(y[ii].min(),yp[ii].min()); mx=max(y[ii].max(),yp[ii].max()); plt.plot([mn,mx],[mn,mx],'--'); plt.xlabel('Actual price (million VND)'); plt.ylabel('Predicted price (million VND)'); plt.title(title); plt.tight_layout(); plt.savefig(os.path.join(FIG,file),dpi=180); plt.close()
 
 def experiment_house():
-    print('\n=== HOUSE ==='); Xtr,ytr,Xv,yv,Xte,yte,yraw,feat,mu,sd,total,lo,hi=prep_house()
-    meta={'rows_after_target_drop':total,'subset':30000,'train':len(ytr),'val':len(yv),'test':len(yte),'features':feat,'target':'price_million_vnd','target_trim_quantiles':[lo,hi],'target_transform':'standardized log1p'}; save_json('house_meta.json',meta)
+    print('\n=== HOUSE ==='); Xtr,ytr,Xv,yv,Xte,yte,yraw,feat,mu,sd,total,lo,hi,train_before_trim,train_after_trim=prep_house()
+    meta={'rows_after_target_drop':total,'subset':30000,'train_before_target_trim':train_before_trim,'train':train_after_trim,'val':len(yv),'test':len(yte),'validation_and_test_rows_kept_unfiltered':True,'features':feat,'target':'price_million_vnd','target_trim_quantiles_train_only':[lo,hi],'target_transform':'standardized log1p fitted on retained training rows'}; save_json('house_meta.json',meta)
     t=time.time(); sm=NumericCNNRegressor(Xtr.shape[1],20,3,SEED); sh=train_scratch_reg(sm,Xtr,ytr,Xv,yv,epochs=10,lr=2e-3); st=time.time()-t
     ps=np.concatenate([sm.forward(Xte[s:s+256]) for s in range(0,len(Xte),256)]).ravel(); yp=np.expm1(ps*sd+mu); sr=reg_metrics(yraw,yp); sr['train_seconds']=st
     plot_history(sh,'House Price - NumPy 1D CNN','house_numpy_loss.png',metric='MSE (standardized log target)'); plot_reg(yraw,yp,'House Price - NumPy','house_numpy_actual_pred.png')

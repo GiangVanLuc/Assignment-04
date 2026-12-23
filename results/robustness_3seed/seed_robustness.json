@@ -1,0 +1,743 @@
+{
+  "protocol": {
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "paired_splits": true,
+    "selection": "All hyperparameters/thresholds are reselected on validation for each seed.",
+    "test_use": "One evaluation per seed after validation selection.",
+    "uncertainty": "Mean and sample standard deviation across three random seeds/splits."
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "comments": {
+        "cnn_numpy": {
+          "accuracy": 0.8625,
+          "precision": 0.8775623268698061,
+          "recall": 0.967032967032967,
+          "f1": 0.9201277955271565,
+          "confusion_matrix": [
+            [
+              141,
+              221
+            ],
+            [
+              54,
+              1584
+            ]
+          ],
+          "threshold": 0.31,
+          "train_seconds": 16.81061553955078
+        },
+        "cnn_pytorch": {
+          "accuracy": 0.855,
+          "precision": 0.8873563218390804,
+          "recall": 0.9426129426129426,
+          "f1": 0.9141503848431024,
+          "confusion_matrix": [
+            [
+              166,
+              196
+            ],
+            [
+              94,
+              1544
+            ]
+          ],
+          "threshold": 0.6,
+          "train_seconds": 7.445742607116699
+        },
+        "baseline_tfidf_logistic": {
+          "accuracy": 0.914,
+          "precision": 0.9464068209500609,
+          "recall": 0.9487179487179487,
+          "f1": 0.947560975609756,
+          "confusion_matrix": [
+            [
+              274,
+              88
+            ],
+            [
+              84,
+              1554
+            ]
+          ],
+          "threshold": 0.63
+        }
+      },
+      "diabetes": {
+        "cnn_numpy": {
+          "accuracy": 0.9228,
+          "precision": 0.5422993492407809,
+          "recall": 0.5882352941176471,
+          "f1": 0.5643340857787811,
+          "confusion_matrix": [
+            [
+              4364,
+              211
+            ],
+            [
+              175,
+              250
+            ]
+          ],
+          "threshold": 0.21000000000000002,
+          "train_seconds": 3.586082935333252
+        },
+        "cnn_pytorch": {
+          "accuracy": 0.9168,
+          "precision": 0.5087719298245614,
+          "recall": 0.6141176470588235,
+          "f1": 0.5565031982942431,
+          "confusion_matrix": [
+            [
+              4323,
+              252
+            ],
+            [
+              164,
+              261
+            ]
+          ],
+          "threshold": 0.15000000000000002,
+          "train_seconds": 4.442179203033447
+        },
+        "baseline_logistic": {
+          "accuracy": 0.9552,
+          "precision": 0.8210862619808307,
+          "recall": 0.6047058823529412,
+          "f1": 0.6964769647696477,
+          "confusion_matrix": [
+            [
+              4519,
+              56
+            ],
+            [
+              168,
+              257
+            ]
+          ],
+          "threshold": 0.47
+        }
+      },
+      "house": {
+        "cnn_numpy": {
+          "mae_million_vnd": 7924.824261116058,
+          "rmse_million_vnd": 33356.88145172571,
+          "r2": 0.019564363452150624,
+          "train_seconds": 3.8037757873535156
+        },
+        "cnn_pytorch": {
+          "mae_million_vnd": 7965.697420356581,
+          "rmse_million_vnd": 33447.62491669439,
+          "r2": 0.014222788543821308,
+          "train_seconds": 6.427210092544556
+        },
+        "baseline_hist_gradient_boosting": {
+          "mae_million_vnd": 7159.4055668601095,
+          "rmse_million_vnd": 31548.927947968703,
+          "r2": 0.12296400491101789
+        }
+      }
+    },
+    {
+      "seed": 123,
+      "comments": {
+        "cnn_numpy": {
+          "accuracy": 0.8925,
+          "precision": 0.9257929383602633,
+          "recall": 0.9444444444444444,
+          "f1": 0.9350256875188879,
+          "confusion_matrix": [
+            [
+              238,
+              124
+            ],
+            [
+              91,
+              1547
+            ]
+          ],
+          "threshold": 0.64,
+          "train_seconds": 16.38044261932373
+        },
+        "cnn_pytorch": {
+          "accuracy": 0.842,
+          "precision": 0.8508492569002123,
+          "recall": 0.9786324786324786,
+          "f1": 0.9102782509937536,
+          "confusion_matrix": [
+            [
+              81,
+              281
+            ],
+            [
+              35,
+              1603
+            ]
+          ],
+          "threshold": 0.45000000000000007,
+          "train_seconds": 1.9509778022766113
+        },
+        "baseline_tfidf_logistic": {
+          "accuracy": 0.9065,
+          "precision": 0.9367850692354004,
+          "recall": 0.9499389499389499,
+          "f1": 0.9433161564110336,
+          "confusion_matrix": [
+            [
+              257,
+              105
+            ],
+            [
+              82,
+              1556
+            ]
+          ],
+          "threshold": 0.62
+        }
+      },
+      "diabetes": {
+        "cnn_numpy": {
+          "accuracy": 0.9202,
+          "precision": 0.5263157894736842,
+          "recall": 0.611764705882353,
+          "f1": 0.5658324265505985,
+          "confusion_matrix": [
+            [
+              4341,
+              234
+            ],
+            [
+              165,
+              260
+            ]
+          ],
+          "threshold": 0.18,
+          "train_seconds": 3.436889410018921
+        },
+        "cnn_pytorch": {
+          "accuracy": 0.9192,
+          "precision": 0.5221052631578947,
+          "recall": 0.5835294117647059,
+          "f1": 0.5511111111111111,
+          "confusion_matrix": [
+            [
+              4348,
+              227
+            ],
+            [
+              177,
+              248
+            ]
+          ],
+          "threshold": 0.18,
+          "train_seconds": 4.457121133804321
+        },
+        "baseline_logistic": {
+          "accuracy": 0.9578,
+          "precision": 0.8282208588957055,
+          "recall": 0.6352941176470588,
+          "f1": 0.7190412782956058,
+          "confusion_matrix": [
+            [
+              4519,
+              56
+            ],
+            [
+              155,
+              270
+            ]
+          ],
+          "threshold": 0.43000000000000005
+        }
+      },
+      "house": {
+        "cnn_numpy": {
+          "mae_million_vnd": 8116.490877721183,
+          "rmse_million_vnd": 33413.311580207446,
+          "r2": 0.02973470986057869,
+          "train_seconds": 3.9265780448913574
+        },
+        "cnn_pytorch": {
+          "mae_million_vnd": 8212.701689755984,
+          "rmse_million_vnd": 33669.9800140823,
+          "r2": 0.014771034446191766,
+          "train_seconds": 6.84196662902832
+        },
+        "baseline_hist_gradient_boosting": {
+          "mae_million_vnd": 7446.797702150708,
+          "rmse_million_vnd": 32107.538914397093,
+          "r2": 0.10408771969894437
+        }
+      }
+    },
+    {
+      "seed": 2026,
+      "comments": {
+        "cnn_numpy": {
+          "accuracy": 0.8755,
+          "precision": 0.8895120583286595,
+          "recall": 0.9682539682539683,
+          "f1": 0.9272142648348436,
+          "confusion_matrix": [
+            [
+              165,
+              197
+            ],
+            [
+              52,
+              1586
+            ]
+          ],
+          "threshold": 0.43000000000000005,
+          "train_seconds": 17.183380126953125
+        },
+        "cnn_pytorch": {
+          "accuracy": 0.8495,
+          "precision": 0.8695411829740188,
+          "recall": 0.9603174603174603,
+          "f1": 0.9126776907455758,
+          "confusion_matrix": [
+            [
+              126,
+              236
+            ],
+            [
+              65,
+              1573
+            ]
+          ],
+          "threshold": 0.47,
+          "train_seconds": 2.19568133354187
+        },
+        "baseline_tfidf_logistic": {
+          "accuracy": 0.9125,
+          "precision": 0.9382863990413421,
+          "recall": 0.9560439560439561,
+          "f1": 0.9470819473843363,
+          "confusion_matrix": [
+            [
+              259,
+              103
+            ],
+            [
+              72,
+              1566
+            ]
+          ],
+          "threshold": 0.6
+        }
+      },
+      "diabetes": {
+        "cnn_numpy": {
+          "accuracy": 0.925,
+          "precision": 0.5570776255707762,
+          "recall": 0.5741176470588235,
+          "f1": 0.5654692931633836,
+          "confusion_matrix": [
+            [
+              4381,
+              194
+            ],
+            [
+              181,
+              244
+            ]
+          ],
+          "threshold": 0.18,
+          "train_seconds": 3.532076120376587
+        },
+        "cnn_pytorch": {
+          "accuracy": 0.9214,
+          "precision": 0.532258064516129,
+          "recall": 0.6211764705882353,
+          "f1": 0.5732899022801303,
+          "confusion_matrix": [
+            [
+              4343,
+              232
+            ],
+            [
+              161,
+              264
+            ]
+          ],
+          "threshold": 0.15000000000000002,
+          "train_seconds": 4.629539489746094
+        },
+        "baseline_logistic": {
+          "accuracy": 0.9548,
+          "precision": 0.7970149253731343,
+          "recall": 0.6282352941176471,
+          "f1": 0.7026315789473684,
+          "confusion_matrix": [
+            [
+              4507,
+              68
+            ],
+            [
+              158,
+              267
+            ]
+          ],
+          "threshold": 0.39
+        }
+      },
+      "house": {
+        "cnn_numpy": {
+          "mae_million_vnd": 9612.376794413989,
+          "rmse_million_vnd": 42227.99603403559,
+          "r2": 0.019602540416338354,
+          "train_seconds": 4.545436382293701
+        },
+        "cnn_pytorch": {
+          "mae_million_vnd": 9578.703866499092,
+          "rmse_million_vnd": 42299.73283900598,
+          "r2": 0.01626871799222096,
+          "train_seconds": 6.993912935256958
+        },
+        "baseline_hist_gradient_boosting": {
+          "mae_million_vnd": 8754.823866806973,
+          "rmse_million_vnd": 41234.37817038276,
+          "r2": 0.06519692504146579
+        }
+      }
+    }
+  ],
+  "summary": [
+    {
+      "task": "comments",
+      "model": "cnn_numpy",
+      "metric": "accuracy",
+      "mean": 0.8768333333333332,
+      "sd_sample": 0.015044378795195637,
+      "min": 0.8625,
+      "max": 0.8925,
+      "n_seeds": 3
+    },
+    {
+      "task": "comments",
+      "model": "cnn_numpy",
+      "metric": "precision",
+      "mean": 0.8976224411862429,
+      "sd_sample": 0.02511735861427898,
+      "min": 0.8775623268698061,
+      "max": 0.9257929383602633,
+      "n_seeds": 3
+    },
+    {
+      "task": "comments",
+      "model": "cnn_numpy",
+      "metric": "recall",
+      "mean": 0.9599104599104599,
+      "sd_sample": 0.013407868465632196,
+      "min": 0.9444444444444444,
+      "max": 0.9682539682539683,
+      "n_seeds": 3
+    },
+    {
+      "task": "comments",
+      "model": "cnn_numpy",
+      "metric": "f1",
+      "mean": 0.9274559159602961,
+      "sd_sample": 0.007451885190953232,
+      "min": 0.9201277955271565,
+      "max": 0.9350256875188879,
+      "n_seeds": 3
+    },
+    {
+      "task": "comments",
+      "model": "cnn_pytorch",
+      "metric": "accuracy",
+      "mean": 0.8488333333333333,
+      "sd_sample": 0.006525590650150639,
+      "min": 0.842,
+      "max": 0.855,
+      "n_seeds": 3
+    },
+    {
+      "task": "comments",
+      "model": "cnn_pytorch",
+      "metric": "precision",
+      "mean": 0.8692489205711039,
+      "sd_sample": 0.0182552871956812,
+      "min": 0.8508492569002123,
+      "max": 0.8873563218390804,
+      "n_seeds": 3
+    },
+    {
+      "task": "comments",
+      "model": "cnn_pytorch",
+      "metric": "recall",
+      "mean": 0.9605209605209605,
+      "sd_sample": 0.01801063027812412,
+      "min": 0.9426129426129426,
+      "max": 0.9786324786324786,
+      "n_seeds": 3
+    },
+    {
+      "task": "comments",
+      "model": "cnn_pytorch",
+      "metric": "f1",
+      "mean": 0.9123687755274773,
+      "sd_sample": 0.001954463250050475,
+      "min": 0.9102782509937536,
+      "max": 0.9141503848431024,
+      "n_seeds": 3
+    },
+    {
+      "task": "comments",
+      "model": "baseline_tfidf_logistic",
+      "metric": "accuracy",
+      "mean": 0.911,
+      "sd_sample": 0.00396862696659691,
+      "min": 0.9065,
+      "max": 0.914,
+      "n_seeds": 3
+    },
+    {
+      "task": "comments",
+      "model": "baseline_tfidf_logistic",
+      "metric": "precision",
+      "mean": 0.9404927630756011,
+      "sd_sample": 0.005176442620506563,
+      "min": 0.9367850692354004,
+      "max": 0.9464068209500609,
+      "n_seeds": 3
+    },
+    {
+      "task": "comments",
+      "model": "baseline_tfidf_logistic",
+      "metric": "recall",
+      "mean": 0.9515669515669516,
+      "sd_sample": 0.003924969784693966,
+      "min": 0.9487179487179487,
+      "max": 0.9560439560439561,
+      "n_seeds": 3
+    },
+    {
+      "task": "comments",
+      "model": "baseline_tfidf_logistic",
+      "metric": "f1",
+      "mean": 0.9459863598017085,
+      "sd_sample": 0.0023248347513030957,
+      "min": 0.9433161564110336,
+      "max": 0.947560975609756,
+      "n_seeds": 3
+    },
+    {
+      "task": "diabetes",
+      "model": "cnn_numpy",
+      "metric": "accuracy",
+      "mean": 0.9226666666666666,
+      "sd_sample": 0.002402776172125358,
+      "min": 0.9202,
+      "max": 0.925,
+      "n_seeds": 3
+    },
+    {
+      "task": "diabetes",
+      "model": "cnn_numpy",
+      "metric": "precision",
+      "mean": 0.5418975880950804,
+      "sd_sample": 0.015384852908940492,
+      "min": 0.5263157894736842,
+      "max": 0.5570776255707762,
+      "n_seeds": 3
+    },
+    {
+      "task": "diabetes",
+      "model": "cnn_numpy",
+      "metric": "recall",
+      "mean": 0.5913725490196079,
+      "sd_sample": 0.019018597102717118,
+      "min": 0.5741176470588235,
+      "max": 0.611764705882353,
+      "n_seeds": 3
+    },
+    {
+      "task": "diabetes",
+      "model": "cnn_numpy",
+      "metric": "f1",
+      "mean": 0.5652119351642544,
+      "sd_sample": 0.00078162083001251,
+      "min": 0.5643340857787811,
+      "max": 0.5658324265505985,
+      "n_seeds": 3
+    },
+    {
+      "task": "diabetes",
+      "model": "cnn_pytorch",
+      "metric": "accuracy",
+      "mean": 0.9191333333333332,
+      "sd_sample": 0.0023007245235650113,
+      "min": 0.9168,
+      "max": 0.9214,
+      "n_seeds": 3
+    },
+    {
+      "task": "diabetes",
+      "model": "cnn_pytorch",
+      "metric": "precision",
+      "mean": 0.5210450858328617,
+      "sd_sample": 0.011778905410011538,
+      "min": 0.5087719298245614,
+      "max": 0.532258064516129,
+      "n_seeds": 3
+    },
+    {
+      "task": "diabetes",
+      "model": "cnn_pytorch",
+      "metric": "recall",
+      "mean": 0.6062745098039216,
+      "sd_sample": 0.020011530701447993,
+      "min": 0.5835294117647059,
+      "max": 0.6211764705882353,
+      "n_seeds": 3
+    },
+    {
+      "task": "diabetes",
+      "model": "cnn_pytorch",
+      "metric": "f1",
+      "mean": 0.5603014038951615,
+      "sd_sample": 0.011566955899020155,
+      "min": 0.5511111111111111,
+      "max": 0.5732899022801303,
+      "n_seeds": 3
+    },
+    {
+      "task": "diabetes",
+      "model": "baseline_logistic",
+      "metric": "accuracy",
+      "mean": 0.9559333333333333,
+      "sd_sample": 0.001628905563049402,
+      "min": 0.9548,
+      "max": 0.9578,
+      "n_seeds": 3
+    },
+    {
+      "task": "diabetes",
+      "model": "baseline_logistic",
+      "metric": "precision",
+      "mean": 0.8154406820832235,
+      "sd_sample": 0.016351055043604446,
+      "min": 0.7970149253731343,
+      "max": 0.8282208588957055,
+      "n_seeds": 3
+    },
+    {
+      "task": "diabetes",
+      "model": "baseline_logistic",
+      "metric": "recall",
+      "mean": 0.6227450980392156,
+      "sd_sample": 0.016016139495421265,
+      "min": 0.6047058823529412,
+      "max": 0.6352941176470588,
+      "n_seeds": 3
+    },
+    {
+      "task": "diabetes",
+      "model": "baseline_logistic",
+      "metric": "f1",
+      "mean": 0.7060499406708739,
+      "sd_sample": 0.011664088428976356,
+      "min": 0.6964769647696477,
+      "max": 0.7190412782956058,
+      "n_seeds": 3
+    },
+    {
+      "task": "house",
+      "model": "cnn_numpy",
+      "metric": "mae_million_vnd",
+      "mean": 8551.230644417077,
+      "sd_sample": 923.9628708558404,
+      "min": 7924.824261116058,
+      "max": 9612.376794413989,
+      "n_seeds": 3
+    },
+    {
+      "task": "house",
+      "model": "cnn_numpy",
+      "metric": "rmse_million_vnd",
+      "mean": 36332.72968865625,
+      "sd_sample": 5105.5283812815915,
+      "min": 33356.88145172571,
+      "max": 42227.99603403559,
+      "n_seeds": 3
+    },
+    {
+      "task": "house",
+      "model": "cnn_numpy",
+      "metric": "r2",
+      "mean": 0.022967204576355888,
+      "sd_sample": 0.005860862581492275,
+      "min": 0.019564363452150624,
+      "max": 0.02973470986057869,
+      "n_seeds": 3
+    },
+    {
+      "task": "house",
+      "model": "cnn_pytorch",
+      "metric": "mae_million_vnd",
+      "mean": 8585.700992203885,
+      "sd_sample": 868.7887018972391,
+      "min": 7965.697420356581,
+      "max": 9578.703866499092,
+      "n_seeds": 3
+    },
+    {
+      "task": "house",
+      "model": "cnn_pytorch",
+      "metric": "rmse_million_vnd",
+      "mean": 36472.445923260886,
+      "sd_sample": 5047.802992009893,
+      "min": 33447.62491669439,
+      "max": 42299.73283900598,
+      "n_seeds": 3
+    },
+    {
+      "task": "house",
+      "model": "cnn_pytorch",
+      "metric": "r2",
+      "mean": 0.015087513660744678,
+      "sd_sample": 0.001059044922036005,
+      "min": 0.014222788543821308,
+      "max": 0.01626871799222096,
+      "n_seeds": 3
+    },
+    {
+      "task": "house",
+      "model": "baseline_hist_gradient_boosting",
+      "metric": "mae_million_vnd",
+      "mean": 7787.009045272597,
+      "sd_sample": 850.3809184376936,
+      "min": 7159.4055668601095,
+      "max": 8754.823866806973,
+      "n_seeds": 3
+    },
+    {
+      "task": "house",
+      "model": "baseline_hist_gradient_boosting",
+      "metric": "rmse_million_vnd",
+      "mean": 34963.61501091619,
+      "sd_sample": 5437.8179911197785,
+      "min": 31548.927947968703,
+      "max": 41234.37817038276,
+      "n_seeds": 3
+    },
+    {
+      "task": "house",
+      "model": "baseline_hist_gradient_boosting",
+      "metric": "r2",
+      "mean": 0.09741621655047601,
+      "sd_sample": 0.029455739591102106,
+      "min": 0.06519692504146579,
+      "max": 0.12296400491101789,
+      "n_seeds": 3
+    }
+  ]
+}
