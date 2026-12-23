@@ -18,7 +18,7 @@ ROOT = os.getcwd()
 if os.path.basename(ROOT) == 'notebooks': ROOT = os.path.dirname(ROOT)
 sys.path.insert(0, os.path.join(ROOT, 'src'))
 np.random.seed(42)
-print('Project root:', ROOT)"""
+print('Project root:', os.path.basename(ROOT))"""
 
 save_exec('00_EDA_and_Data_Preparation.ipynb',[
 md('# Assignment 04 - EDA and Data Preparation\nNotebook này kiểm tra ba dataset thực tế trước khi xây CNN. Mọi phép biến đổi học từ dữ liệu (vocabulary, scaler, median...) phải được fit **chỉ trên tập train** để tránh data leakage.'),
@@ -61,7 +61,7 @@ code("from IPython.display import Image, display\nfor f in ['diabetes_numpy_loss
 save_exec('03_House_Price_1D_CNN.ipynb',[
 md('# House Price - 1D CNN Regression\nMô hình hồi quy dùng 6 đặc trưng: `timeline_hours, area_m2, bedrooms, bathrooms, floors, frontage`.'),
 code(common_setup),
-md('## Target transform\nSau khi loại target thiếu và trim 1%-99%, dùng\n$$t=\\log(1+y),\\qquad \\tilde t=\\frac{t-\\mu_t}{\\sigma_t}.$$\nMô hình tối thiểu hóa MSE trên $\\tilde t$:\n$$\\mathrm{MSE}=\\frac1B\\sum_{i=1}^{B}(\\hat t_i-\\tilde t_i)^2.$$\nKhi đánh giá, khôi phục $\\hat y=\\exp(\\sigma_t\\hat t+\\mu_t)-1$.'),
+md('## Target transform\nDữ liệu được chia trước. Ngưỡng 1%–99% chỉ ước lượng trên tập huấn luyện và chỉ áp dụng cho tập này; tập kiểm định và tập kiểm tra giữ nguyên mọi bản ghi. Sau đó dùng\n$$t=\\log(1+y),\\qquad \\tilde t=\\frac{t-\\mu_t}{\\sigma_t}.$$\nMô hình tối thiểu hóa MSE trên $\\tilde t$:\n$$\\mathrm{MSE}=\\frac1B\\sum_{i=1}^{B}(\\hat t_i-\\tilde t_i)^2.$$\nKhi đánh giá, khôi phục $\\hat y=\\exp(\\sigma_t\\hat t+\\mu_t)-1$.'),
 md('## Chỉ số đánh giá\n$$\\mathrm{MAE}=\\frac1n\\sum_i|y_i-\\hat y_i|,$$\n$$\\mathrm{RMSE}=\\sqrt{\\frac1n\\sum_i(y_i-\\hat y_i)^2},$$\n$$R^2=1-\\frac{\\sum_i(y_i-\\hat y_i)^2}{\\sum_i(y_i-\\bar y)^2}.$$'),
 code("from run_experiments import experiment_house\nresults = experiment_house()\nresults"),
 code("from IPython.display import Image, display\nfor f in ['house_numpy_loss.png','house_numpy_actual_pred.png','house_torch_loss.png','house_torch_actual_pred.png']:\n    display(Image(filename=os.path.join(ROOT,'results','figures',f)))")
