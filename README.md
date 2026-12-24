@@ -20,12 +20,24 @@ This project contains reproducible experiments for three user-provided datasets:
 - House Price target trimming uses quantiles learned on the training partition only. Validation and test rows remain unfiltered so test evaluation is not selected using its target values.
 - `src/run_seed_robustness.py`: repeats the CNN and baseline comparison with seeds 42, 123 and 2026; results are in `results/robustness_3seed/`.
 
+## Does convolution use neighbourhood structure?
+`src/run_neighborhood.py` trains each network on the original inputs and on inputs whose order is permuted (same permutation for every sample), with 10 seeds. It uses scikit-learn's Digits, Wine and Breast Cancer data and writes `results/neighborhood/results.json`. Macro-F1, mean ± SD:
+
+| Data | Softmax | Conv1D | Conv1D, shuffled | Conv2D | Conv2D, shuffled |
+|---|---|---|---|---|---|
+| Digits | 0.960 ± 0.003 | 0.967 ± 0.003 | 0.968 ± 0.008 | 0.978 ± 0.003 | 0.964 ± 0.008 |
+| Wine | 0.963 ± 0.019 | 0.977 ± 0.019 | 0.985 ± 0.015 | – | – |
+| Breast Cancer | 0.975 ± 0.008 | 0.974 ± 0.007 | 0.978 ± 0.005 | – | – |
+
+Shuffling hurts only Conv2D on images. The column order of the two tabular datasets carries no information for the kernel to use.
+
 ## Reproduce NumPy/PyTorch results
 ```bash
 cd src
 python run_experiments.py
 python run_baselines.py
 python run_seed_robustness.py --seeds 42 123 2026
+python run_neighborhood.py
 python make_eda.py
 ```
 
